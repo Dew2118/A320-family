@@ -1266,8 +1266,8 @@ var flightPlanController = {
 					}
 				}
 				if (me.wptSpdAltList[j-1][0] != me.wptSpdAltList[j][0]) {		
-					if (me.wptSpdAltList[j-1][1] <= 10000 and me.wptSpdAltList[j][1] > 10000 and me.wptSpdAltList[j][0] > 250) {
-						distance = me.getLegDistance(i) - (10000 - me.wptSpdAltList[j-1][1])/climbCoeff;
+					if (me.wptSpdAltList[j-1][1] <= FMGCInternal.desSpdLimAlt and me.wptSpdAltList[j][1] > FMGCInternal.desSpdLimAlt and me.wptSpdAltList[j][0] > 250) {
+						distance = me.getLegDistance(i) - (FMGCInternal.desSpdLimAlt - me.wptSpdAltList[j-1][1])/climbCoeff;
 
 						if ((distance < referenceDistance or j > 1) and final_distance > distance) {
 							final_distance = distance;
@@ -1275,19 +1275,19 @@ var flightPlanController = {
 							found = 1;
 							
 						}
-						# print("first towards 10000 and altdiff is " ~ (10000 - me.wptSpdAltList[j-1][1]) ~ "and j is " ~ j ~ "and i is " ~ i ~ (me.getLegDistance(i) - distance));
+						# print("first towards 10000 and altdiff is " ~ (FMGCInternal.desSpdLimAlt - me.wptSpdAltList[j-1][1]) ~ "and j is " ~ j ~ "and i is " ~ i ~ (me.getLegDistance(i) - distance));
 
 						
-					} else if (me.wptSpdAltList[j-1][1] >= 11000 and me.wptSpdAltList[j][1] < 11000 and me.wptSpdAltList[j-1][0] > 250) {
+					} else if (me.wptSpdAltList[j-1][1] >= (FMGCInternal.desSpdLimAlt + 1000) and me.wptSpdAltList[j][1] < (FMGCInternal.desSpdLimAlt + 1000) and me.wptSpdAltList[j-1][0] > 250) {
 						
 						var lastAlt = me.wptSpdAltList[j-1][1];
 						if (me.wptSpdAltList[j-1][2] == 0 and me.wptSpdAltList[j][2] == 1) {
 							lastAlt = fmgc.FMGCInternal.crzFt;
 						}
 						if (me.wptSpdAltList[j][3]) {
-							distance = me.getLegDistance(i) - me.getLegDistance(i)/(lastAlt - me.wptSpdAltList[j][1]) * (lastAlt - 11000);
+							distance = me.getLegDistance(i) - me.getLegDistance(i)/(lastAlt - me.wptSpdAltList[j][1]) * (lastAlt - (FMGCInternal.desSpdLimAlt + 1000));
 						} else {
-							distance = (11000 - me.wptSpdAltList[j][1])/descentCoeff;
+							distance = ((FMGCInternal.desSpdLimAlt + 1000) - me.wptSpdAltList[j][1])/descentCoeff;
 						}
 						# print("distance " ~ distance ~ " lastAlt " ~ lastAlt);
 						if ((distance < referenceDistance or j > 1) and final_distance > distance) {
@@ -1298,18 +1298,18 @@ var flightPlanController = {
 					}
 					
 					
-				} if (me.wptSpdAltList[j-1][1] < 11000 and me.wptSpdAltList[j][1] < 11000 and me.wptSpdAltList[j-1][2] == 0 and me.wptSpdAltList[j][2] == 1) {
+				} if (me.wptSpdAltList[j-1][1] < (FMGCInternal.desSpdLimAlt+1000) and me.wptSpdAltList[j][1] < (FMGCInternal.desSpdLimAlt+1000) and me.wptSpdAltList[j-1][2] == 0 and me.wptSpdAltList[j][2] == 1) {
 					# print("entering the both 10k");
-					distance = (me.getLegDistance(i)  - (10000 - me.wptSpdAltList[j-1][1])/climbCoeff);
+					distance = (me.getLegDistance(i)  - (FMGCInternal.desSpdLimAlt - me.wptSpdAltList[j-1][1])/climbCoeff);
 					if (referenceDistance <= distance) {
 						# print("second condition triggered first distance is " ~ distance);
-						distance = (11000 - me.wptSpdAltList[j][1])/descentCoeff;
+						distance = ((FMGCInternal.desSpdLimAlt+1000) - me.wptSpdAltList[j][1])/descentCoeff;
 					}
 					if ((distance < referenceDistance or j > 1) and final_distance > distance) {
 						final_distance = distance;
 						found = 1;
 						final_index = i;
-						# print("10000 towards 10000 and altdiff is " ~ (10000 - me.wptSpdAltList[j-1][1]) ~ "leg distance is " ~ me.getLegDistance(i));
+						# print("10000 towards 10000 and altdiff is " ~ (FMGCInternal.desSpdLimAlt - me.wptSpdAltList[j-1][1]) ~ "leg distance is " ~ me.getLegDistance(i));
 					}
 					
 				}
@@ -1445,7 +1445,7 @@ var flightPlanController = {
 						altitude = distanceLeft * (lastAltitude - altCstr)/distanceToCstr + altCstr;
 						altitude = math.min(altitude, lastAltitude);
 						
-						if (altitude <= 11000 and lastSpdConst > 250) {
+						if (altitude <= (FMGCInternal.desSpdLimAlt+1000) and lastSpdConst > 250) {
 							lastSpdConst = 250;
 						}
 						var speed = 0;
@@ -1476,7 +1476,7 @@ var flightPlanController = {
 						distanceLeft = math.max(0,distanceLeft);
 						altitude = distanceLeft * descentCoeff + altCstr;
 						altitude = math.min(altitude, lastAltitude);
-						if (altitude <= 11000 and lastSpdConst > 250) {
+						if (altitude <= (FMGCInternal.desSpdLimAlt + 1000) and lastSpdConst > 250) {
 							lastSpdConst = 250;
 						}
 						
