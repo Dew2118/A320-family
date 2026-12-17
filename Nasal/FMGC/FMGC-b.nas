@@ -667,7 +667,7 @@ var ITAF = {
 	#Calculate the vertical deviation during cruise descent and approach mode. It is currently simplified for geometric descent,
 	#where if vdev is negative, it will show 0.
 	calculateVdev: func() {
-		var output = fmgc.flightPlanController.getDesAltConst(-1,-1,-1,-1);
+		var output = fmgc.flightPlanController.getDesAltConst();
 		var nextManagedAlt = output[0];
 		var distance = output[1];
 		var isGeo = output[2];

@@ -864,7 +864,7 @@ var flightPlanController = {
 	#then trying to find a ABOVE or BELOW alt constraint that would conflict with the path to the former waypoint second.
 	getAltConst: func(isGeo) {
 		if (me.currentToWptIndex.getValue() < 0) {
-			return;
+			return [-1, -1, 0, -1, -1];
 		}
 		var distanceToCstr = 0;
 		var wpIndex = 0;
@@ -1018,7 +1018,7 @@ var flightPlanController = {
 	#Get the next alt constraint in managed climb mode by finding the next alt constraint that isn't ABOVE
 	getClbAltConst: func() {
 		if (me.currentToWptIndex.getValue() < 0) {
-			return;
+			return [1000000000000000,0];
 		}
 		for (var i = me.currentToWptIndex.getValue(); i < me.flightplans[2].getPlanSize(); i += 1) {
 			if (me.flightplans[2].getWP(i).wp_role == "star" or me.flightplans[2].getWP(i).wp_role == "approach") {
